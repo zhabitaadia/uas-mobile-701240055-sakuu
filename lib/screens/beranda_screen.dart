@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../helpers.dart';
 import '../providers/transaksi_provider.dart';
+import 'form_transaksi_screen.dart';
 
 class BerandaScreen extends StatefulWidget {
   const BerandaScreen({super.key});
@@ -30,7 +31,12 @@ class _BerandaScreenState extends State<BerandaScreen> {
       body: _buildBody(provider),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          // Nanti diganti: buka form tambah transaksi
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const FormTransaksiScreen(),
+            ),
+          );
         },
         child: const Icon(Icons.add),
       ),
