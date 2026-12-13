@@ -1,30 +1,71 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:sakuu/main.dart';
+import 'package:sakuu/models/transaksi.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('Model Transaksi', () {
+    final tanggal = DateTime(2026, 12, 13);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('toMap menghasilkan data yang benar', () {
+      final t = Transaksi(
+        id: 1,
+        judul: 'Makan siang',
+        jumlah: 18000,
+        jenis: 'pengeluaran',
+        kategori: 'Makanan',
+        tanggal: tanggal,
+        catatan: 'Warteg',
+      );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+      final map = t.toMap();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+      expect(map['id'], 1);
+      expect(map['judul'], 'Makan siang');
+      expect(map['jumlah'], 18000);
+      expect(map['jenis'], 'pengeluaran');
+      expect(map['kategori'], 'Makanan');
+      expect(map['tanggal'], tanggal.toIso8601String());
+      expect(map['catatan'], 'Warteg');
+    });
+
+    test('fromMap mengembalikan objek yang sama dengan toMap', () {
+      final asli = Transaksi(
+        id: 2,
+        judul: 'Uang saku',
+        jumlah: 1500000,
+        jenis: 'pemasukan',
+        kategori: 'Uang saku',
+        tanggal: tanggal,
+      );
+
+      final hasil = Transaksi.fromMap(asli.toMap());
+
+      expect(hasil.id, asli.id);
+      expect(hasil.judul, asli.judul);
+      expect(hasil.jumlah, asli.jumlah);
+      expect(hasil.jenis, asli.jenis);
+      expect(hasil.kategori, asli.kategori);
+      expect(hasil.tanggal, asli.tanggal);
+      expect(hasil.catatan, '');
+    });
+
+    test('isPemasukan bernilai benar sesuai jenis', () {
+      final masuk = Transaksi(
+        judul: 'Gaji',
+        jumlah: 100000,
+        jenis: 'pemasukan',
+        kategori: 'Gaji',
+        tanggal: tanggal,
+      );
+      final keluar = Transaksi(
+        judul: 'Jajan',
+        jumlah: 5000,
+        jenis: 'pengeluaran',
+        kategori: 'Makanan',
+        tanggal: tanggal,
+      );
+
+      expect(masuk.isPemasukan, true);
+      expect(keluar.isPemasukan, false);
+    });
   });
 }
