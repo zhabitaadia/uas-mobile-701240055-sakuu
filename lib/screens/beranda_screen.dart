@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../helpers.dart';
 import '../providers/transaksi_provider.dart';
+import 'detail_transaksi_screen.dart';
 import 'form_transaksi_screen.dart';
 
 class BerandaScreen extends StatefulWidget {
@@ -94,7 +95,13 @@ class _BerandaScreenState extends State<BerandaScreen> {
                   ),
                 ),
                 onTap: () {
-                  // Nanti diganti: buka halaman detail
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          DetailTransaksiScreen(transaksiId: t.id!),
+                    ),
+                  );
                 },
               );
             },
