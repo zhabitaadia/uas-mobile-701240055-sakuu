@@ -5,6 +5,7 @@ import '../helpers.dart';
 import '../providers/transaksi_provider.dart';
 import 'detail_transaksi_screen.dart';
 import 'form_transaksi_screen.dart';
+import 'semua_transaksi_screen.dart';
 
 class BerandaScreen extends StatefulWidget {
   const BerandaScreen({super.key});
@@ -17,10 +18,12 @@ class _BerandaScreenState extends State<BerandaScreen> {
   @override
   void initState() {
     super.initState();
-    // Muat data dari SQLite saat halaman pertama dibuka
-    Future.microtask(
-      () => context.read<TransaksiProvider>().muatTransaksi(),
-    );
+    // Muat data dari SQLite setelah halaman pertama selesai digambar
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<TransaksiProvider>().muatTransaksi();
+      }
+    });
   }
 
   @override
@@ -28,7 +31,23 @@ class _BerandaScreenState extends State<BerandaScreen> {
     final provider = context.watch<TransaksiProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Sakuu')),
+      appBar: AppBar(
+        title: const Text('Sakuu'),
+        actions: [
+          IconButton(
+            tooltip: 'Semua transaksi',
+            icon: const Icon(Icons.list_alt),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const SemuaTransaksiScreen(),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
       body: _buildBody(provider),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
