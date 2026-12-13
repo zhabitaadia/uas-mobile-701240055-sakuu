@@ -27,6 +27,30 @@ class _BerandaScreenState extends State<BerandaScreen> {
     });
   }
 
+  // Ikon sesuai kategori
+  IconData _ikonKategori(String kategori) {
+    switch (kategori) {
+      case 'Makanan':
+        return Icons.restaurant;
+      case 'Transport':
+        return Icons.directions_bus;
+      case 'Kuliah':
+        return Icons.school;
+      case 'Hiburan':
+        return Icons.sports_esports;
+      case 'Belanja':
+        return Icons.shopping_bag;
+      case 'Uang saku':
+        return Icons.account_balance_wallet;
+      case 'Gaji':
+        return Icons.payments;
+      case 'Hadiah':
+        return Icons.card_giftcard;
+      default:
+        return Icons.category;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<TransaksiProvider>();
@@ -62,7 +86,7 @@ class _BerandaScreenState extends State<BerandaScreen> {
         ],
       ),
       body: _buildBody(provider),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           Navigator.push(
             context,
@@ -71,7 +95,8 @@ class _BerandaScreenState extends State<BerandaScreen> {
             ),
           );
         },
-        child: const Icon(Icons.add),
+        icon: const Icon(Icons.add),
+        label: const Text('Catat'),
       ),
     );
   }
@@ -88,6 +113,8 @@ class _BerandaScreenState extends State<BerandaScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            const Icon(Icons.error_outline, size: 48),
+            const SizedBox(height: 12),
             Text(provider.error!),
             const SizedBox(height: 12),
             FilledButton(
@@ -102,39 +129,75 @@ class _BerandaScreenState extends State<BerandaScreen> {
     // 3. Keadaan kosong
     if (provider.daftar.isEmpty) {
       return const Center(
-        child: Text('Belum ada transaksi.\nKetuk + untuk mencatat.',
-            textAlign: TextAlign.center),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.receipt_long, size: 64, color: Colors.grey),
+            SizedBox(height: 12),
+            Text(
+              'Belum ada transaksi.\nKetuk Catat untuk mulai.',
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
       );
     }
 
     // 4. Ada data
+    final scheme = Theme.of(context).colorScheme;
     return Column(
       children: [
         _kartuSaldo(provider),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              'Transaksi terbaru',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+        ),
         Expanded(
           child: ListView.builder(
+            padding: const EdgeInsets.only(bottom: 88),
             itemCount: provider.daftar.length,
             itemBuilder: (context, index) {
               final t = provider.daftar[index];
-              return ListTile(
-                title: Text(t.judul),
-                subtitle: Text('${t.kategori} • ${formatTanggal(t.tanggal)}'),
-                trailing: Text(
-                  '${t.isPemasukan ? '+' : '-'}${formatRupiah(t.jumlah)}',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: t.isPemasukan ? Colors.green : Colors.red,
-                  ),
-                ),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) =>
-                          DetailTransaksiScreen(transaksiId: t.id!),
+              return Card(
+                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                child: ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: t.isPemasukan
+                        ? scheme.primaryContainer
+                        : scheme.errorContainer,
+                    child: Icon(
+                      _ikonKategori(t.kategori),
+                      color: t.isPemasukan
+                          ? scheme.onPrimaryContainer
+                          : scheme.onErrorContainer,
                     ),
-                  );
-                },
+                  ),
+                  title: Text(t.judul),
+                  subtitle:
+                      Text('${t.kategori} • ${formatTanggal(t.tanggal)}'),
+                  trailing: Text(
+                    '${t.isPemasukan ? '+' : '-'}${formatRupiah(t.jumlah)}',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: t.isPemasukan ? Colors.green : Colors.red,
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            DetailTransaksiScreen(transaksiId: t.id!),
+                      ),
+                    );
+                  },
+                ),
               );
             },
           ),
@@ -144,31 +207,73 @@ class _BerandaScreenState extends State<BerandaScreen> {
   }
 
   Widget _kartuSaldo(TransaksiProvider provider) {
-    return Card(
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
       margin: const EdgeInsets.all(16),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: scheme.primary,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Total saldo',
+            style: TextStyle(color: scheme.onPrimary),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            formatRupiah(provider.saldo),
+            style: TextStyle(
+              fontSize: 32,
+              fontWeight: FontWeight.bold,
+              color: scheme.onPrimary,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Expanded(
+                child: _infoKecil(
+                  Icons.arrow_downward,
+                  'Masuk',
+                  formatRupiah(provider.totalPemasukan),
+                  scheme.onPrimary,
+                ),
+              ),
+              Expanded(
+                child: _infoKecil(
+                  Icons.arrow_upward,
+                  'Keluar',
+                  formatRupiah(provider.totalPengeluaran),
+                  scheme.onPrimary,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _infoKecil(IconData ikon, String label, String nilai, Color warna) {
+    return Row(
+      children: [
+        Icon(ikon, size: 18, color: warna),
+        const SizedBox(width: 6),
+        Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Total saldo'),
+            Text(label, style: TextStyle(fontSize: 12, color: warna)),
             Text(
-              formatRupiah(provider.saldo),
-              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('Masuk: ${formatRupiah(provider.totalPemasukan)}',
-                    style: const TextStyle(color: Colors.green)),
-                Text('Keluar: ${formatRupiah(provider.totalPengeluaran)}',
-                    style: const TextStyle(color: Colors.red)),
-              ],
+              nilai,
+              style: TextStyle(fontWeight: FontWeight.w600, color: warna),
             ),
           ],
         ),
-      ),
+      ],
     );
   }
 }
