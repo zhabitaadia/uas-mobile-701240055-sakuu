@@ -5,6 +5,7 @@ import '../helpers.dart';
 import '../providers/transaksi_provider.dart';
 import 'detail_transaksi_screen.dart';
 import 'form_transaksi_screen.dart';
+import 'ringkasan_screen.dart';
 import 'semua_transaksi_screen.dart';
 
 class BerandaScreen extends StatefulWidget {
@@ -34,6 +35,18 @@ class _BerandaScreenState extends State<BerandaScreen> {
       appBar: AppBar(
         title: const Text('Sakuu'),
         actions: [
+          IconButton(
+            tooltip: 'Ringkasan bulanan',
+            icon: const Icon(Icons.bar_chart),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const RingkasanScreen(),
+                ),
+              );
+            },
+          ),
           IconButton(
             tooltip: 'Semua transaksi',
             icon: const Icon(Icons.list_alt),
