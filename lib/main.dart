@@ -16,6 +16,12 @@ class SakuuApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const hijau = Color(0xFF1F6B3A);
+    final skema = ColorScheme.fromSeed(
+      seedColor: hijau,
+      brightness: Brightness.light,
+    );
+
     return ChangeNotifierProvider(
       create: (_) => TransaksiProvider(),
       child: MaterialApp(
@@ -23,7 +29,30 @@ class SakuuApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: true,
-          colorSchemeSeed: Colors.green,
+          colorScheme: skema,
+          scaffoldBackgroundColor: const Color(0xFFF5F1E8),
+          appBarTheme: const AppBarTheme(
+            backgroundColor: hijau,
+            foregroundColor: Colors.white,
+            elevation: 0,
+            centerTitle: true,
+          ),
+          cardTheme: CardThemeData(
+            color: Colors.white,
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+          ),
+          filledButtonTheme: FilledButtonThemeData(
+            style: FilledButton.styleFrom(
+              backgroundColor: hijau,
+              minimumSize: const Size.fromHeight(48),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
+          ),
         ),
         home: const BerandaScreen(),
       ),
