@@ -10,9 +10,9 @@ Uang saku mahasiswa sering habis tanpa tahu ke mana perginya. Sakuu membantu men
 
 | | |
 |---|---|
-| Nama | Zhabita Adia |
+| Nama | Zhabita Adia Nopitri |
 | NIM | 701240055 |
-| Kelas | SI 5 |
+| Kelas | 5 B Sistem Infomasi |
 | Mata kuliah | Pemrograman Mobile (SIF65005) |
 | Dosen pengampu | Ahmad Nasukha, S.Hum., M.S.I |
 | Kampus | UIN Sulthan Thaha Saifuddin Jambi |
