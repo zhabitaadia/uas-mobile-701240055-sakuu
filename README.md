@@ -12,7 +12,7 @@ Uang saku mahasiswa sering habis tanpa tahu ke mana perginya. Sakuu membantu men
 |---|---|
 | Nama | Zhabita Adia Nopitri |
 | NIM | 701240055 |
-| Kelas | 5 B Sistem Infomasi |
+| Kelas | 5B Sistem Informasi |
 | Mata kuliah | Pemrograman Mobile (SIF65005) |
 | Dosen pengampu | Ahmad Nasukha, S.Hum., M.S.I |
 | Kampus | UIN Sulthan Thaha Saifuddin Jambi |
@@ -47,7 +47,12 @@ Uang saku mahasiswa sering habis tanpa tahu ke mana perginya. Sakuu membantu men
 - Database lokal: `sqflite` 2.4.7 dan `path` 1.9.1
 - Format tanggal dan rupiah: `intl` 0.20.3
 - Pembuat ikon aplikasi: `flutter_launcher_icons` 0.14.4 (dev dependency)
-- Ikon dan gambar aplikasi dibuat khusus untuk proyek ini
+
+## Sumber aset dan pemakaian AI
+
+- Ikon aplikasi dibuat dengan bantuan AI (Claude).
+- Ikon di dalam aplikasi memakai Material Icons bawaan Flutter.
+- Alat bantu AI (Claude) dipakai untuk belajar dan membantu menulis kode. Rincian bagian yang dibantu AI ada di lampiran laporan.
 
 ## Struktur folder
 
@@ -84,5 +89,5 @@ flutter build apk --release
 
 ## Unduh dan video
 
-- Unduh APK: (tautan GitHub Releases menyusul)
+- Unduh APK: [Sakuu_701240055_v1.0.0.apk](https://github.com/zhabitaadia/uas-mobile-701240055-sakuu/releases/tag/v1.0.0)
 - Video penjelasan: (tautan menyusul)
